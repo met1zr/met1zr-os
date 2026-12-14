@@ -88,5 +88,3 @@ void vga_puts(char *s)
 
 	return;
 }
-
-
