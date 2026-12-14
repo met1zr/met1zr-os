@@ -5,17 +5,18 @@ CC      := i686-elf-gcc
 AS      := nasm
 QEMU    := qemu-system-i386
 
+# --- Directories ---
+SRC_DIR   := src
+INC_DIR   := $(SRC_DIR)/kernel/include
+BUILD_DIR := build
+ISO_DIR   := $(BUILD_DIR)/isodir
+
 # --- Flags ---
 CFLAGS  := -std=gnu11 -ffreestanding -fno-stack-protector -fno-pic \
-           -O2 -g -Wall -Wextra -MMD -MP
+           -O2 -g -Wall -Wextra -MMD -MP -I$(INC_DIR)
 ASFLAGS := -f elf32 -g -F dwarf
 LDFLAGS := -T linker.ld -ffreestanding -nostdlib -n
 LDLIBS  := -lgcc
-
-# --- Directories ---
-SRC_DIR   := src
-BUILD_DIR := build
-ISO_DIR   := $(BUILD_DIR)/isodir
 
 # --- Sources / objects ---
 ASM_SRC := $(shell find $(SRC_DIR) -name '*.asm')
@@ -70,6 +71,10 @@ debug: $(ISO)
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+bear:
+	$(MAKE) clean
+	bear -- $(MAKE) $(OBJ)
 
 -include $(DEP)
 
