@@ -1,4 +1,5 @@
 #include <drivers/vga.h>
+#include <lib/string.h>
 
 #include <stdint.h>
 #include <stddef.h>
@@ -34,6 +35,20 @@ void vga_clear(void)
 	return;
 }
 
+void vga_scroll(void)
+{
+	for (int row = 1; row < VGA_ROWS; row++) 
+		memcpy((void*)&VGA_MEMORY[(row - 1) * VGA_COLUMNS], (void*)&VGA_MEMORY[row * VGA_COLUMNS] , VGA_COLUMNS);
+	
+	for (int col = 0; col < VGA_COLUMNS; col++)
+		VGA_MEMORY[(VGA_ROWS - 1) * VGA_COLUMNS + col] = (' ' | color << 8);
+
+	cursor_x = VGA_ROWS - 1;
+	cursor_y = 0;
+
+	return;
+}
+
 void vga_putc(char c)
 {
 	if (c == '\n')
@@ -52,8 +67,7 @@ void vga_putc(char c)
 
 	if (cursor_x == VGA_ROWS)
 	{
-		vga_clear();
-		/* TO DO */
+		vga_scroll();
 	}
 
 	int index = VGA_COLUMNS * cursor_x + cursor_y;
@@ -74,3 +88,5 @@ void vga_puts(char *s)
 
 	return;
 }
+
+
