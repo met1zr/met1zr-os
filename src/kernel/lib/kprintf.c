@@ -3,6 +3,7 @@
 #include <lib/string.h>
 
 #include <stdarg.h>
+#include <stdint.h>
 
 void dtoa(int decimal, char *dest)
 {
@@ -167,4 +168,28 @@ void kprintf(const char *fmt, ...)
 	}
 
 	va_end(ap);
+}
+
+void boot_log_ok(char *msg)
+{
+	uint8_t curr_fg = vga_currcolor() & 0x0F;
+
+	vga_setfg(VGA_COLOR_GREEN);
+	kprintf("[ OK ]");
+	vga_setfg(curr_fg);
+	kprintf(" : %s\n", msg);
+
+	return;
+}
+
+void boot_log_error(char *msg)
+{
+	uint8_t curr_fg = vga_currcolor() & 0x0F;
+
+	vga_setfg(VGA_COLOR_RED);
+	kprintf("[ ERROR ]");
+	vga_setfg(curr_fg);
+	kprintf(" : %s\n", msg);
+	
+	return;
 }

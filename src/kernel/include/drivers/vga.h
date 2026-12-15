@@ -31,4 +31,6 @@ void vga_puts(const char *s);
 void vga_setfg(uint8_t fg);
 void vga_setbg(uint8_t bg);
 
+uint8_t vga_currcolor(void);
+
 #endif

@@ -32,6 +32,11 @@ void vga_setbg(uint8_t bg)
 	color = (color & 0x0F) | bg << 4;
 }
 
+uint8_t vga_currcolor(void)
+{
+	return color;
+}
+
 void vga_clear(void)
 {
 	for (int index = 0; index < VGA_ROWS * VGA_COLUMNS; index++)

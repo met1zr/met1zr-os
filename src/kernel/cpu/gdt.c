@@ -44,4 +44,6 @@ void gdt_init(void)
 	gdtr.base  = (uint32_t)&gdt;
 
 	gdt_flush(&gdtr);
+
+	boot_log_ok("GDT LOADED!");
 }

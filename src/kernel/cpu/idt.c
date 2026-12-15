@@ -1,4 +1,5 @@
 #include <cpu/idt.h>
+#include <lib/kprintf.h>
 
 extern void     idt_flush(struct idt_ptr *ptr);
 extern uint32_t isr_table[256];
@@ -21,4 +22,6 @@ void idt_init(void) {
 	idtp.limit = sizeof(idt) - 1;	
 	idtp.base  = (uint32_t)&idt;
 	idt_flush(&idtp);
+
+	boot_log_ok("IDT LOADED!");
 }

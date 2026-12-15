@@ -19,17 +19,14 @@ void kernel_main(uint32_t magic, void *mb_info)
 	if (magic != MULTIBOOT2_MAGIC)
 	{
 		vga_clear();
-		vga_puts("GRUB ERROR!\n");
+		boot_log_error("GRUB ERROR");
 		return;
 	}
 
-	vga_puts("GRUB OK!\n");
+	boot_log_ok("GRUB OK");
 
 	gdt_init();
 	idt_init();
-
-	vga_setfg(VGA_COLOR_WHITE);
-	vga_setbg(VGA_COLOR_RED);
 
 	__asm__ volatile ("int3");
 
