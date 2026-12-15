@@ -28,4 +28,7 @@ void vga_clear(void);
 void vga_putc(char c);
 void vga_puts(const char *s);
 
+void vga_setfg(uint8_t fg);
+void vga_setbg(uint8_t bg);
+
 #endif

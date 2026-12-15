@@ -17,4 +17,6 @@ struct idt_ptr
 	uint32_t base;
 }	__attribute__((packed));
 
+void idt_init(void);
+
 #endif
