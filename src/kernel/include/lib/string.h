@@ -4,5 +4,6 @@
 #include <stddef.h>
 
 void *memcpy(void *restrict dest, const void *restrict src, size_t n);
+size_t strlen(const char *s);
 
 #endif

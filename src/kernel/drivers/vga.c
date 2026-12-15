@@ -59,6 +59,17 @@ void vga_putc(char c)
 		return;
 	}
 
+	if (c == '\t')
+	{
+		cursor_y = (cursor_y + 4) & ~3;
+		if (cursor_y >= VGA_COLUMNS)
+		{
+			cursor_x++;
+			cursor_y = 0;
+		}
+		return;
+	}
+
 	if (cursor_y == VGA_COLUMNS)
 	{
 		cursor_x++;
@@ -78,7 +89,7 @@ void vga_putc(char c)
 	return;
 }
 
-void vga_puts(char *s)
+void vga_puts(const char *s)
 {
 	while (*s != '\0')
 	{

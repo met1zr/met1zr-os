@@ -1,7 +1,7 @@
 #include <cpu/gdt.h>
 
 #include <stdint.h>
-#include <drivers/vga.h>
+#include <lib/kprintf.h>
 
 extern void gdt_flush(struct gdt_ptr *ptr);
 
@@ -18,6 +18,20 @@ static void gdt_set_entry(int i, uint32_t base, uint32_t limit, uint8_t access, 
 	gdt[i].base_high   = (base >> 24) & 0xFF;
 }
 
+void gdt_dump(void)
+{
+	struct gdt_ptr cur;
+	__asm__ volatile ("sgdt %0" : "=m"(cur));
+
+	kprintf("GDTR base=0x%08x limit=0x%04x\n", cur.base, cur.limit);
+
+	uint32_t *e = (uint32_t *)cur.base;
+	int count = (cur.limit + 1) / 8;
+
+	for (int i = 0; i < count; i++)
+		kprintf("  [%d] : sel=0x%02x  %08x %08x\n", i, i * 8, e[i * 2 + 1], e[i * 2]);
+}
+
 void gdt_init(void)
 {
 	gdt_set_entry(0, 0, 0,       0,    0);    // null
@@ -30,6 +44,6 @@ void gdt_init(void)
 	gdtr.base  = (uint32_t)&gdt;
 
 	gdt_flush(&gdtr);
-
-	vga_puts("GDT OK!\n");
+	
+	gdt_dump();
 }

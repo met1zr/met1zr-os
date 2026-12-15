@@ -13,3 +13,12 @@ void *memcpy(void *restrict dest, const void *restrict src, size_t n)
 
 	return dest;
 }
+
+size_t strlen(const char *s)
+{
+	size_t n = 0;
+
+	while (s[n]) n++;
+
+	return n;
+}
